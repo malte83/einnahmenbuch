@@ -1229,7 +1229,7 @@ function setSyncStatus(state, text){
 }
 const PRODUCTS = [
   "Montagsmalen",
-  "Pinselplausch",
+  "Farbenplausch",
   "Fotographieren statt Funktionieren",
   "Sichtweise",
   "Kitaworkshops",
@@ -1240,7 +1240,7 @@ const PRODUCTS = [
 
 const PRODUCT_COLORS = {
   "Montagsmalen": "#2F5D50",
-  "Pinselplausch": "#C1862F",
+  "Farbenplausch": "#C1862F",
   "Fotographieren statt Funktionieren": "#3E6E8E",
   "Sichtweise": "#7A5A82",
   "Kitaworkshops": "#6B7F3C",
@@ -1249,11 +1249,15 @@ const PRODUCT_COLORS = {
   "Business": "#5B675E"
 };
 
-// Produktname wurde von "Montagsmahlen" zu "Montagsmalen" korrigiert.
-// Bereits gespeicherte Einträge/Ausgaben/Kunden mit dem alten Namen werden
-// beim Laden einmalig migriert, damit Filter, EÜR-Übersicht und
-// Excel-Export weiterhin korrekt zuordnen.
-const PRODUCT_RENAMES = { "Montagsmahlen": "Montagsmalen" };
+// Umbenannte Produkte: "Montagsmahlen" wurde zu "Montagsmalen" korrigiert,
+// "Pinselplausch" heisst jetzt "Farbenplausch".
+// Bereits gespeicherte Einträge/Ausgaben/Kunden/Termine mit einem alten Namen
+// werden beim Laden einmalig migriert, damit Filter, EÜR-Übersicht,
+// Teilnehmerkarten und Excel-Export weiterhin korrekt zuordnen.
+const PRODUCT_RENAMES = {
+  "Montagsmahlen": "Montagsmalen",
+  "Pinselplausch": "Farbenplausch"
+};
 function migrateProductNames(list){
   let changed = false;
   list.forEach(item => {
